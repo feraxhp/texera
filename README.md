@@ -1,54 +1,50 @@
-# Texera (`texera`)
+# texera
 
-> **Texera** *(union between `text` + `tessera`)* is a modular code-editor widget for [Ratatui](https://github.com/ratatui/ratatui), following the **"Bring Your Own" (BYO)** philosophy: lightweight by default, decoupled, and fully extensible through traits.
+**Texera** _(from `text` + `tessera`)_ is a modular code-editor widget for [Ratatui](https://github.com/ratatui/ratatui) built around a **"Bring Your Own" (BYO)** design: minimal defaults, decoupled pieces, and extensible through traits.
 
 ---
 
-## Acknowledgements & Credits
+## Credits
 
-Texera is directly inspired by **[CodeMirror 6](https://codemirror.net/)**.
+Texera is directly inspired by [CodeMirror 6](https://codemirror.net/).
 
-> [!IMPORTANT]
-> The work made by `@Marijn Haverbeke` is amazing, so much,
-> that I decided to not recreate the wheel, but re-implement it in Rust.
+> [!Note]
+> Marijn Haverbeke's work on CodeMirror 6 is so good that I decided not to reinvent the wheel, just re-implement the design in Rust. Full credit to him and the CodeMirror 6 community.
 
-Special thanks and full credit go to **Marijn Haverbeke** and the **CodeMirror 6 community**.
-
-> **¿Examples?**
-> The new version of [ie](https://github.com/feraxhp/ie) was made using this crate.
+If you want a real-world example, the new version of [ie](https://github.com/feraxhp/ie) is built on this crate.
 
 ---
 
 ## Features
 
-- `Bring Your Own (BYO) Architecture`: Pure opt-in builder pattern. Zero overhead for features you don't use.
-- `Native Ratatui Widget`: Implements `ratatui::widgets::StatefulWidget` via `EditorView` and `EditorViewState`.
-- `Incremental Syntax Highlighting`: Declarative TOML-based Pushdown Automata compiled into backtrack-free DFAs (`regex-automata`).
-- `Hierarchical Theming`: JSON-based token color maps with fallback (e.g. `keyword.control` → `keyword`).
-- `Multi-Cursor & Selections`: Built-in support for multiple active cursors and non-contiguous selection ranges.
--️ `Undo & Redo`: Transactional history tracking via `HistoryPlugin`.
-- `Smart Viewport & Soft Wrapping`: Bidirectional coordinate mapping (`VisualPosition` ↔ `doc_offset`), grapheme cluster measurement, tab stops, and autoscrolling.
-- `Line Numbers & Git-Style Markers`: Dynamic gutters with unsaved/dirty line indicators powered by Myers diff.
+- Opt-in builder pattern (BYO): you only pay for the features you enable.
+- Ratatui `StatefulWidget` support via `EditorView` and `EditorViewState`.
+- Incremental TOML-based syntax highlighting using a Pushdown Automaton compiled to backtrack-free DFAs (`regex-automata`).
+- Hierarchical token theming with fallback (`keyword.control` -> `keyword`).
+- Multiple cursors and non-contiguous selection ranges.
+- Transactional undo and redo via `HistoryPlugin`.
+- Soft wrapping and viewport mapping (`VisualPosition` <-> `doc_offset`), with grapheme cluster measurement, tab stops, and autoscrolling.
+- Line number gutters and git-style unsaved line markers powered by Myers diff (`LineNumberPlugin`, `UnsavedLinePlugin`).
 
 ---
 
-## Quick Start
+## Quick start
 
-### 1. Add Dependencies
+### 1. Add dependencies
 
 Add `texera`, `texera-core`, and `ratatui` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-texera = { version = "0.1", features = ["crossterm", "highlight"] }
+texera = { version = "0.2", features = ["crossterm", "highlight"] }
 texera-core = "0.99"
 ratatui = { version = "0.30", features = ["crossterm"] }
 crossterm = "0.29"
 ```
 
-### 2. Minimal Example
+### 2. Minimal example
 
-Below is a complete, minimal terminal code editor:
+Below is a minimal terminal code editor:
 
 ```rust,no_run
 use std::io::stdout;
@@ -153,18 +149,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ---
 
-## Syntax Highlighting Specification
+## Syntax highlighting
 
-Texera includes a high-performance declarative syntax highlighter based on a **Pushdown Automaton (PDA)** and backtracking-free DFAs (`regex-automata`).
+Texera includes a declarative TOML syntax highlighter built on a Pushdown Automaton (PDA) and backtrack-free DFAs (`regex-automata`).
 
-- For human developers designing syntax definitions, see **[toml.spec.md](toml.spec.md)**.
-- For LLMs generating syntax rules automatically, see **[toml.spec.llm.md](toml.spec.llm.md)**.
+- For writing syntax definitions by hand: [toml.spec.md](toml.spec.md)
+- For LLMs generating syntax rules: [toml.spec.llm.md](toml.spec.llm.md)
 
 ---
 
 ## License
 
-~~~
+```text
 Copyright (C) 2026 feraxhp
 
 This program is free software: you can redistribute it and/or modify
@@ -179,4 +175,4 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
-~~~
+```
